@@ -1,0 +1,23 @@
+/*
+Author: Kiara Edwards
+Date: November 29, 2026
+File Name: styles.css
+Description: Stylesheet for the bioSite project.
+/
+{ box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #2b2b2b; background-color: #faf7f5; }
+header { background-color: #3d2c3e; color: #ffffff; padding: 1.5rem 2rem; text-align: center; }
+header h1 { font-size: 2.2rem; letter-spacing: 1px; }
+nav { background-color: #5c435d; padding: 0.75rem; text-align: center; }
+nav ul { list-style-type: none; }
+nav ul li { display: inline-block; margin: 0 1.25rem; }
+nav ul li a { color: #ffffff; text-decoration: none; font-weight: bold; font-size: 1.05rem; }
+nav ul li a:hover { text-decoration: underline; color: #f3d1dc; }
+main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+.hero { background-color: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; text-align: center; }
+.hero h2 { color: #3d2c3e; margin-bottom: 0.75rem; }
+.highlights { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
+.card { background-color: #ffffff; flex: 1 1 300px; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); text-align: center; }
+.card h3 { color: #3d2c3e; margin-bottom: 0.5rem; }
+.card img { max-width: 100%; height: auto; border-radius: 6px; margin-bottom: 1rem; }
+footer { background-color: #3d2c3e; color: #ffffff; text-align: center; padding: 1.25rem; margin-top: 3rem; font-size: 0.9rem; }
