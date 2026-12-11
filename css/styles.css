@@ -15,7 +15,7 @@ Description: This stylesheet defines the responsive crimson red, jet black, silv
 --white: #ffffff;
 }
 /* This universal rule resets default browser margins and padding while applying border-box sizing. /
-, ::before, ::after {
+*, *::before, *::after {
 box-sizing: border-box;
 margin: 0;
 padding: 0;
