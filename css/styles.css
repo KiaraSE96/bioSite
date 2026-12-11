@@ -1,23 +1,354 @@
 /*
 Author: Kiara Edwards
-Date: November 29, 2026
+Date: December 10, 2026
 File Name: styles.css
-Description: Stylesheet for the bioSite project.
+Description: This stylesheet defines the responsive crimson red, jet black, silver, and white majorette theme for Legacy's bioSite project.
 /
-{ box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #2b2b2b; background-color: #faf7f5; }
-header { background-color: #3d2c3e; color: #ffffff; padding: 1.5rem 2rem; text-align: center; }
-header h1 { font-size: 2.2rem; letter-spacing: 1px; }
-nav { background-color: #5c435d; padding: 0.75rem; text-align: center; }
-nav ul { list-style-type: none; }
-nav ul li { display: inline-block; margin: 0 1.25rem; }
-nav ul li a { color: #ffffff; text-decoration: none; font-weight: bold; font-size: 1.05rem; }
-nav ul li a:hover { text-decoration: underline; color: #f3d1dc; }
-main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
-.hero { background-color: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; text-align: center; }
-.hero h2 { color: #3d2c3e; margin-bottom: 0.75rem; }
-.highlights { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
-.card { background-color: #ffffff; flex: 1 1 300px; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); text-align: center; }
-.card h3 { color: #3d2c3e; margin-bottom: 0.5rem; }
-.card img { max-width: 100%; height: auto; border-radius: 6px; margin-bottom: 1rem; }
-footer { background-color: #3d2c3e; color: #ffffff; text-align: center; padding: 1.25rem; margin-top: 3rem; font-size: 0.9rem; }
+/* These custom properties store Legacy's majorette team colors for consistent reuse across the site. /
+:root {
+--crimson: #c8102e;
+--dark-crimson: #9b0c23;
+--jet-black: #141414;
+--charcoal: #242424;
+--silver: #d9dce2;
+--soft-silver: #f4f5f7;
+--white: #ffffff;
+}
+/* This universal rule resets default browser margins and padding while applying border-box sizing. /
+, ::before, ::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+/* This rule enables smooth scrolling behavior across the entire document. /
+html {
+scroll-behavior: smooth;
+}
+/* This rule sets the primary body font family, soft silver background, dark text color, and readable line height. /
+body {
+font-family: 'Open Sans', Arial, sans-serif;
+background-color: var(--soft-silver);
+color: var(--jet-black);
+line-height: 1.65;
+}
+/* This rule ensures all images and videos scale fluidly without overflowing their containers. /
+img, video {
+max-width: 100%;
+height: auto;
+display: block;
+}
+/* This header rule creates a bold black-to-crimson gradient banner accented by a crimson bottom border. /
+header {
+background: linear-gradient(135deg, var(--jet-black) 0%, var(--charcoal) 65%, var(--dark-crimson) 100%);
+color: var(--white);
+text-align: center;
+padding: 2.25rem 1rem;
+border-bottom: 5px solid var(--crimson);
+}
+/* This rule styles the primary site title in bold uppercase typography. /
+header h1 {
+font-family: 'Poppins', sans-serif;
+font-size: 2.15rem;
+font-weight: 800;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+}
+/* This rule styles the header subtitle in silver for clean contrast against the dark banner. /
+header p {
+color: var(--silver);
+font-size: 1.05rem;
+margin-top: 0.4rem;
+font-weight: 600;
+}
+/* This navigation rule creates a sticky crimson navigation bar bordered in silver. /
+nav {
+background-color: var(--crimson);
+border-bottom: 3px solid var(--silver);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+/* This rule arranges navigation links vertically for mobile viewports. /
+nav ul {
+list-style: none;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0.35rem 0;
+}
+/* This rule gives each mobile navigation item full width and a subtle divider line. /
+nav li {
+width: 100%;
+text-align: center;
+border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+/* This rule removes the bottom border from the final navigation item. /
+nav li:last-child {
+border-bottom: none;
+}
+/* This rule styles navigation anchors with crisp white typography and smooth hover transitions. /
+nav a {
+display: block;
+color: var(--white);
+text-decoration: none;
+font-family: 'Poppins', sans-serif;
+font-weight: 700;
+font-size: 1.05rem;
+padding: 0.75rem 1.25rem;
+letter-spacing: 0.5px;
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+/* This rule highlights hovered, focused, and active navigation links in jet black. /
+nav a:hover,
+nav a:focus,
+nav a.active {
+background-color: var(--jet-black);
+color: var(--white);
+}
+/* This main rule centers page content within a readable maximum width. /
+main {
+max-width: 1120px;
+margin: 0 auto;
+padding: 1.5rem 1rem 3rem;
+}
+/* This section rule styles content panels as crisp white cards with silver borders and soft shadows. /
+section {
+background-color: var(--white);
+border-radius: 14px;
+padding: 1.5rem;
+margin-bottom: 2rem;
+border: 1px solid var(--silver);
+box-shadow: 0 6px 18px rgba(20, 20, 20, 0.08);
+}
+/* This rule styles section headings in crimson red with a bold jet-black accent bar. /
+h2 {
+font-family: 'Poppins', sans-serif;
+color: var(--crimson);
+font-size: 1.6rem;
+margin-bottom: 0.75rem;
+border-left: 5px solid var(--jet-black);
+padding-left: 0.75rem;
+}
+/* This rule styles subheadings in jet black for strong visual hierarchy. /
+h3 {
+font-family: 'Poppins', sans-serif;
+color: var(--jet-black);
+font-size: 1.2rem;
+margin-bottom: 0.5rem;
+}
+/* This rule provides consistent bottom spacing for body paragraphs. /
+p {
+margin-bottom: 1rem;
+}
+/* This hero rule adds a subtle blush tint and crimson top border to spotlight sections. /
+.hero-section {
+background: linear-gradient(180deg, var(--white) 0%, #fff5f7 100%);
+border-top: 5px solid var(--crimson);
+}
+/* This grid rule stacks hero text and featured portraits vertically on mobile screens. /
+.hero-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 1.5rem;
+align-items: center;
+}
+/* This rule frames hero portraits with a jet-black border and crimson shadow. /
+.hero-photo img {
+border-radius: 14px;
+border: 4px solid var(--jet-black);
+box-shadow: 0 8px 20px rgba(200, 16, 46, 0.22);
+max-height: 460px;
+width: 100%;
+object-fit: cover;
+object-position: top center;
+}
+/* This badge rule creates a pill-shaped team label above spotlight headings. /
+.team-badge {
+display: inline-block;
+background-color: var(--jet-black);
+color: var(--white);
+font-family: 'Poppins', sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+padding: 0.35rem 0.85rem;
+border-radius: 999px;
+border: 2px solid var(--crimson);
+margin-bottom: 0.75rem;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+/* This grid rule arranges highlight and activity cards in a single column on mobile devices. /
+.card-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 1.5rem;
+margin-top: 1rem;
+}
+/* This card rule styles individual feature containers with silver borders and hover elevation. /
+.feature-card {
+background-color: var(--soft-silver);
+border-radius: 12px;
+overflow: hidden;
+border: 2px solid var(--silver);
+display: flex;
+flex-direction: column;
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+/* This rule elevates feature cards and highlights their border in crimson when hovered. /
+.feature-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 22px rgba(20, 20, 20, 0.14);
+border-color: var(--crimson);
+}
+/* This rule crops card images uniformly while keeping Legacy's face centered at the top. /
+.feature-card img {
+width: 100%;
+height: 320px;
+object-fit: cover;
+object-position: top center;
+border-bottom: 3px solid var(--crimson);
+}
+/* This rule adds balanced padding inside each feature card body. /
+.card-body {
+padding: 1.25rem;
+flex-grow: 1;
+}
+/* This grid rule arranges majorette performance videos in a single column on mobile devices. /
+.video-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 1.5rem;
+margin-top: 1rem;
+}
+/* This rule frames each HTML5 video player in a jet-black container with a crimson border. /
+.video-card {
+background-color: var(--jet-black);
+color: var(--white);
+padding: 1rem;
+border-radius: 12px;
+border: 3px solid var(--crimson);
+}
+/* This rule ensures embedded video players maintain consistent height and rounded corners. /
+.video-card video {
+width: 100%;
+max-height: 360px;
+border-radius: 8px;
+background-color: #000000;
+margin-bottom: 0.75rem;
+}
+/* This rule sets white heading text inside dark video showcase cards. /
+.video-card h3 {
+color: var(--white);
+}
+/* This rule sets silver caption text inside dark video showcase cards. /
+.video-card p {
+color: var(--silver);
+margin-bottom: 0;
+font-size: 0.95rem;
+}
+/* This list rule removes default bullets for custom milestone lists. /
+.milestone-list {
+list-style: none;
+margin-top: 0.75rem;
+}
+/* This rule styles each milestone entry with a soft silver background and crimson accent stripe. /
+.milestone-list li {
+padding: 0.75rem 1rem;
+margin-bottom: 0.65rem;
+background-color: var(--soft-silver);
+border-left: 4px solid var(--crimson);
+border-radius: 6px;
+}
+/* This button rule styles primary call-to-action links in crimson with a jet-black border. /
+.cta-button {
+display: inline-block;
+background-color: var(--crimson);
+color: var(--white);
+text-decoration: none;
+font-family: 'Poppins', sans-serif;
+font-weight: 700;
+padding: 0.75rem 1.35rem;
+border-radius: 8px;
+border: 2px solid var(--jet-black);
+margin-top: 0.5rem;
+transition: background-color 0.25s ease;
+}
+/* This rule darkens call-to-action buttons to jet black on hover or keyboard focus. /
+.cta-button:hover,
+.cta-button:focus {
+background-color: var(--jet-black);
+color: var(--white);
+}
+/* This rule ensures inline and external text links are clearly identifiable with bold crimson underlines. /
+.inline-link {
+color: var(--crimson);
+font-weight: 700;
+text-decoration: underline;
+}
+/* This rule shifts inline links to jet black on hover or keyboard focus. /
+.inline-link:hover,
+.inline-link:focus {
+color: var(--jet-black);
+}
+/* This footer rule creates a jet-black bottom bar accented with a crimson top border. /
+footer {
+background-color: var(--jet-black);
+color: var(--white);
+text-align: center;
+padding: 1.75rem 1rem;
+border-top: 5px solid var(--crimson);
+}
+/* This rule styles footer paragraphs in high-contrast silver text. /
+footer p {
+margin-bottom: 0.4rem;
+color: var(--silver);
+}
+/* This rule styles external footer links in crisp white with visible underlines. /
+footer a {
+color: var(--white);
+font-weight: 700;
+text-decoration: underline;
+}
+/* This media query adapts the navigation bar and grids for tablet viewports starting at 620px wide. /
+@media screen and (min-width: 620px) {
+/* This rule displays navigation links horizontally across tablet and desktop screens. /
+nav ul {
+flex-direction: row;
+justify-content: center;
+gap: 0.5rem;
+padding: 0;
+}
+/* This rule removes full-width mobile sizing from tablet navigation items. /
+nav li {
+width: auto;
+border-bottom: none;
+}
+/* This rule widens horizontal padding on tablet navigation links. /
+nav a {
+padding: 0.9rem 1.75rem;
+}
+/* This rule arranges feature cards into a two-column grid on tablets. /
+.card-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+/* This rule arranges dance videos into a two-column grid on tablets. /
+.video-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+/* This media query expands typography and multi-column grids for desktop viewports starting at 1000px wide. /
+@media screen and (min-width: 1000px) {
+/* This rule enlarges the main header title for desktop monitors. /
+header h1 {
+font-size: 2.75rem;
+}
+/* This rule places hero text beside Legacy's featured portrait on desktop screens. /
+.hero-grid {
+grid-template-columns: 1.15fr 0.85fr;
+gap: 2.25rem;
+}
+/* This rule displays three feature cards side by side on desktop screens. /
+.card-grid {
+grid-template-columns: repeat(3, 1fr);
+}
+}
